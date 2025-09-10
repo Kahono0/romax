@@ -12,7 +12,7 @@ type PlayResponse struct {
 }
 
 func playHandler(c *fiber.Ctx) error {
-	game := engine.RandomGame()
+	game := engine.GameWithRandomPayLine()
 	response := PlayResponse{Game: game}
 	return c.JSON(response)
 }
