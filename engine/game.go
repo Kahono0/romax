@@ -29,13 +29,29 @@ func RandomGame() *Game {
 	return g
 }
 
-func GameWithRandomPayLine() *Game {
+func WinGame(payline PayLine, symbol Symbol, count int) *Game {
 	g := RandomGame()
+
+	g.FillPayLine(payline, count, symbol)
+	return g
+}
+
+func winOrLose() bool {
+	// 50/50 chance
+	return rand.Intn(1) == 1
+}
+
+func Play() *Game {
+	win := winOrLose()
+	if !win {
+		return RandomGame()
+	}
+
 	payline := randomPayLine()
 	symbol := randomSymbol()
 
 	// random count between 3 and 5
-	count := 3 + rand.Intn(3)
-	g.FillPayLine(payline, count, symbol)
-	return g
+	count := rand.Intn(3) + 3
+
+	return WinGame(payline, symbol, count)
 }
